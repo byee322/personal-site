@@ -152,10 +152,20 @@ export function Portfolio() {
 
       <main>
         <section className="hero" data-mood="hero">
-          <h1>
-            I take AI from demo <span className="line">to deployed.</span>
-          </h1>
+          <div className={site.photo ? "hero-top with-photo" : "hero-top"}>
+            <h1>
+              I take AI from demo <span className="line">to deployed.</span>
+            </h1>
+            {site.photo && (
+              <figure className="portrait">
+                <Image src={site.photo} alt={`${site.name}`} width={640} height={640} priority />
+              </figure>
+            )}
+          </div>
           <Signal mood={mood === "hero" ? "hero" : mood} className="hero-signal" />
+          <p className="whoami">
+            <b>{site.location}.</b> {site.background}
+          </p>
           <p className="intro">
             Three live systems, each built the way I&rsquo;d ship it to a customer: connected to
             the tools people already use, measured on data it has never seen, and safe to put in

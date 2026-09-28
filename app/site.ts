@@ -1,6 +1,10 @@
 // Everything personal on the page lives here. Links left empty are hidden.
 export const site = {
   name: "Brian Matthew Yee",
+  photo: "/headshot.jpg",
+  location: "San Francisco",
+  background:
+    "Most recently a project manager and software engineer at Apple, and before that Visa and startups.",
   links: {
     linkedin: "https://www.linkedin.com/in/yeebrian/",
     github: "https://github.com/byee322",
