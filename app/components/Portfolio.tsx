@@ -120,7 +120,6 @@ function Shot({ project }: { project: Project }) {
 
 export function Portfolio() {
   const [mood, setMood] = useState<SignalMood>("hero");
-  const sections = useRef<Map<string, HTMLElement>>(new Map());
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -131,13 +130,11 @@ export function Portfolio() {
       },
       { rootMargin: "-45% 0px -45% 0px" },
     );
-    sections.current.forEach((el) => observer.observe(el));
+    // Every part of the page marked with data-mood sets the signal's shape when it's centered.
+    document.querySelectorAll("[data-mood]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const track = (key: string) => (el: HTMLElement | null) => {
-    if (el) sections.current.set(key, el);
-  };
   const contact = links();
 
   return (
@@ -154,7 +151,7 @@ export function Portfolio() {
       </header>
 
       <main>
-        <section className="hero" data-mood="hero" ref={track("hero")}>
+        <section className="hero" data-mood="hero">
           <h1>
             I take AI from demo <span className="line">to deployed.</span>
           </h1>
@@ -182,7 +179,7 @@ export function Portfolio() {
           </div>
           <div className="projects">
             {projects.map((p) => (
-              <article key={p.id} className="project" data-mood={p.id} ref={track(p.id)} aria-labelledby={`${p.id}-name`}>
+              <article key={p.id} className="project" data-mood={p.id} aria-labelledby={`${p.id}-name`}>
                 <div className="project-text">
                   <div className="project-head">
                     <span className="number">{p.number}</span>
@@ -212,7 +209,7 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section className="contact" data-mood="contact" ref={track("contact")}>
+        <section className="contact" data-mood="contact">
           <h2>Let&rsquo;s talk.</h2>
           <p>I&rsquo;m looking for forward deployed engineering roles where AI meets real customers.</p>
           <div className="contact-links">
