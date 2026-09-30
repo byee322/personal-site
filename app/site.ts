@@ -28,8 +28,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "flow",
+    id: "voice",
     number: "01",
+    name: "Voice support agent",
+    lede:
+      "A phone support agent for an outdoor retailer. Claude answers from the company's own documents and acts on its order and booking systems, with the rules that make that safe enforced in code.",
+    stat: { from: 0, to: 30, suffix: "/30", caption: "caller-phrased questions where search ranked the right policy passage first; all 4 off-topic ones were turned away" },
+    facts: [
+      "Retrieval over the retailer's documents, with a confidence threshold",
+      "Identity checks, a read-back and your “yes” before any change",
+      "Every number it says must come from a lookup or from you",
+    ],
+    live: "https://northpeak-voice-agent-production.up.railway.app",
+    code: "https://github.com/byee322/voice-agent-deploy-kit",
+    shot: "/shots/voice.png",
+    shotAlt: "A call answered by Claude, with its lookups under the hood",
+  },
+  {
+    id: "flow",
+    number: "02",
     name: "Flow enterprise rollout",
     lede:
       "Rolling a voice dictation app out to a hospital, then teaching it each department's words: Claude drafts a vocabulary from the department's own documents, Whisper measures it, and Claude revises it from what still goes wrong.",
@@ -45,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     id: "notetaker",
-    number: "02",
+    number: "03",
     name: "Notetaker context bridge",
     lede:
       "Claude reads a customer call and proposes the tasks, decisions and commitments in it. Code checks each one against what was actually said, and nothing reaches Jira or the CRM until someone on the call approves.",
@@ -59,22 +76,5 @@ export const projects: Project[] = [
     code: "https://github.com/byee322/notetaker-context-bridge",
     shot: "/shots/notetaker.png",
     shotAlt: "The live Claude API call: request, streamed response and log",
-  },
-  {
-    id: "voice",
-    number: "03",
-    name: "Voice support agent",
-    lede:
-      "A phone support agent for an outdoor retailer. Claude answers from the company's own documents and acts on its order and booking systems, with the rules that make that safe enforced in code.",
-    stat: { from: 0, to: 30, suffix: "/30", caption: "caller-phrased questions where search ranked the right policy passage first; all 4 off-topic ones were turned away" },
-    facts: [
-      "Retrieval over the retailer's documents, with a confidence threshold",
-      "Identity checks, a read-back and your “yes” before any change",
-      "Every number it says must come from a lookup or from you",
-    ],
-    live: "https://northpeak-voice-agent-production.up.railway.app",
-    code: "https://github.com/byee322/voice-agent-deploy-kit",
-    shot: "/shots/voice.png",
-    shotAlt: "A call answered by Claude, with its lookups under the hood",
   },
 ];
